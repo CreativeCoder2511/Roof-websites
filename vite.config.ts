@@ -11,8 +11,9 @@ if (rawPort && (Number.isNaN(port) || port <= 0)) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-// Use BASE_PATH when running in Replit; fall back to GitHub Pages path for static builds
-const basePath = process.env.BASE_PATH ?? "/scottsdale-elite-roofing/";
+// Use BASE_PATH env var to override; defaults to "/" for Replit hosting.
+// For GitHub Pages builds, set BASE_PATH=/scottsdale-elite-roofing/
+const basePath = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
   base: basePath,
